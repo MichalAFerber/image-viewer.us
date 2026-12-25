@@ -46,15 +46,16 @@ them to PNG/TIFF first.
   orientation) for JPEG/TIFF.
 - 📄 **Multi-page** — step through TIFF pages.
 - 💾 **Export to PNG** — turn any decoded format (TIFF, QOI, DDS…) into a PNG.
-- 🪶 **One file, no build, no dependencies** — works offline, even from `file://`.
+- 🪶 **No build, no dependencies** — works offline, even from `file://`.
 - ☰ **Family menu** · 🫥 **auto-hiding header** · 🎨 **pick any background color**.
 - 🔒 **Local only** — your images never leave your device.
 - 📊 **Privacy-friendly analytics** — self-hosted, cookieless [Plausible](https://plausible.io/).
 
 ## Quick start
 
-**Just open it.** Download [`index.html`](index.html), double-click it — no
-server, no build, no internet needed.
+**Just open it.** Download this repository (**Code → Download ZIP**), unzip it, and
+double-click `index.html` — no server, no build, no internet needed. Keep `app.js` and the
+`vendor` folder beside `index.html`; the page needs all of them. Or serve the folder:
 
 ```sh
 python3 -m http.server 8080   # then open http://localhost:8080
@@ -69,7 +70,8 @@ domain **image-viewer.us** under the project's Custom domains tab.
 
 ## How it works
 
-Everything is in [`index.html`](index.html). Browser-native formats render
+The page is in [`index.html`](index.html), the app logic is in [`app.js`](app.js), and the
+TIFF library is in [`vendor/utif-3.1.0.js`](vendor/utif-3.1.0.js). Browser-native formats render
 through an `<img>` element; everything else is decoded to pixels by small
 in-page decoders and drawn to a `<canvas>`. TIFF decoding uses the bundled
 [UTIF.js](https://github.com/photopea/UTIF.js) (MIT); the TGA, QOI, PCX, Netpbm,

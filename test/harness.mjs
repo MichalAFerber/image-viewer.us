@@ -6,6 +6,7 @@ import http from "node:http";
 import { readFileSync, existsSync, statSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 8099;
@@ -246,6 +247,20 @@ check("TIFF: both failure kinds are counted and reported separately",
 // as a feature, so it would rot quietly.
 check("TIFF: a fully-decodable file produces NO message",
   await tiffToast("ok.tif", OK2) === "");
+
+// -- opened from disk, as the README says: every script must load from index.html's
+// own folder, not from the site's root
+const FIXTURE_TIFF = join(FIX, "disk.tif");   // a TIFF, because it needs UTIF from vendor/
+writeFileSync(FIXTURE_TIFF, tiffOf(OK2));
+const pDisk = await browser.newContext().then((c) => c.newPage());
+hook(pDisk);
+await pDisk.goto(pathToFileURL(join(ROOT, "index.html")).href, { waitUntil: "load", timeout: 30000 });
+await pDisk.setInputFiles("#fileInput", FIXTURE_TIFF);
+check("opened from disk: a chosen TIFF is shown", await pDisk.waitForFunction(() => {
+  const c = document.querySelector("#imgwrap canvas");
+  return document.body.classList.contains("viewing") && c && c.width === 2 && c.height === 2;
+}, null, { timeout: 10000 }).then(() => true, () => false));
+await pDisk.context().close();
 
 // -- static assertions
 const sz = (p) => (existsSync(join(ROOT, p)) ? statSync(join(ROOT, p)).size : 0);
