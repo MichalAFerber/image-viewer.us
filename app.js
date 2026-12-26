@@ -846,4 +846,7 @@
   window.addEventListener("dragleave", function(e){ e.preventDefault(); dragDepth--; if(dragDepth<=0){ dragDepth=0; showOverlay(false); } });
   window.addEventListener("drop", function(e){ e.preventDefault(); dragDepth=0; showOverlay(false); var dt=e.dataTransfer; if(dt&&dt.files&&dt.files.length) readFile(dt.files[0]); });
   window.addEventListener("paste", function(e){ var cd=e.clipboardData||window.clipboardData; if(cd&&cd.files&&cd.files.length){ e.preventDefault(); readFile(cd.files[0]); } });
+
+  // Footer year. Set here because the CSP blocks inline scripts.
+  doc.getElementById("footer-year").textContent = new Date().getFullYear();
 })();
